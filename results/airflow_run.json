@@ -1,0 +1,196 @@
+{
+ "fcc_extract_load": {
+  "run_id": "scheduled__2026-12-24T09:17:00+00:00",
+  "state": "success",
+  "seconds": 48.0,
+  "tasks": {
+   "extract": {
+    "state": "success",
+    "seconds": 42.7,
+    "tries": 1
+   },
+   "load": {
+    "state": "success",
+    "seconds": 3.3,
+    "tries": 1
+   },
+   "quality_gate": {
+    "state": "success",
+    "seconds": 0.4,
+    "tries": 1
+   }
+  }
+ },
+ "fcc_transform": {
+  "run_id": "asset_triggered__2026-12-24T21:05:43.912496+00:00_nAFah7cy",
+  "state": "success",
+  "seconds": 122.7,
+  "tasks": {
+   "dbt.fcc_load_audit.source": {
+    "state": "success",
+    "seconds": 0,
+    "tries": 1
+   },
+   "dbt.fcc_complaints.source": {
+    "state": "success",
+    "seconds": 2.9,
+    "tries": 1
+   },
+   "dbt.fcc_complaints.test": {
+    "state": "success",
+    "seconds": 3.2,
+    "tries": 1
+   },
+   "dbt.stg_fcc__complaints.run": {
+    "state": "success",
+    "seconds": 3.2,
+    "tries": 1
+   },
+   "dbt.stg_fcc__complaints.test": {
+    "state": "success",
+    "seconds": 3.5,
+    "tries": 1
+   },
+   "dbt.area_codes.seed": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.issue_taxonomy.seed": {
+    "state": "success",
+    "seconds": 3.5,
+    "tries": 1
+   },
+   "dbt.area_codes.test": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.issue_taxonomy.test": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.int_complaints_classified.run": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.int_complaints_classified.test": {
+    "state": "success",
+    "seconds": 3.4,
+    "tries": 1
+   },
+   "dbt.fct_complaints.run": {
+    "state": "success",
+    "seconds": 3.4,
+    "tries": 1
+   },
+   "dbt.fct_complaints.test": {
+    "state": "success",
+    "seconds": 3.3,
+    "tries": 1
+   },
+   "dbt.states.seed": {
+    "state": "success",
+    "seconds": 3.5,
+    "tries": 1
+   },
+   "dbt.states.test": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.state_population.seed": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.state_population.test": {
+    "state": "success",
+    "seconds": 3.0,
+    "tries": 1
+   },
+   "dbt.agg_state_month.run": {
+    "state": "success",
+    "seconds": 3.3,
+    "tries": 1
+   },
+   "dbt.agg_unwanted_calls_month.run": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.agg_issue_mix_month.run": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "dbt.complaint_history_snapshot": {
+    "state": "success",
+    "seconds": 4.6,
+    "tries": 1
+   },
+   "dbt.agg_state_month.test": {
+    "state": "success",
+    "seconds": 3.0,
+    "tries": 1
+   },
+   "dbt.agg_unwanted_calls_month.test": {
+    "state": "success",
+    "seconds": 3.3,
+    "tries": 1
+   },
+   "dbt.agg_issue_mix_month.test": {
+    "state": "success",
+    "seconds": 3.3,
+    "tries": 1
+   },
+   "dbt.agg_state_week_anomalies.run": {
+    "state": "success",
+    "seconds": 3.4,
+    "tries": 1
+   },
+   "dbt.agg_state_week_anomalies.test": {
+    "state": "success",
+    "seconds": 2.9,
+    "tries": 1
+   },
+   "dbt.fcc_load_audit.test": {
+    "state": "success",
+    "seconds": 2.9,
+    "tries": 1
+   },
+   "dbt.history_has_one_current_version_test": {
+    "state": "success",
+    "seconds": 3.5,
+    "tries": 1
+   },
+   "dbt.totals_agree_across_marts_test": {
+    "state": "success",
+    "seconds": 3.0,
+    "tries": 1
+   },
+   "dbt.relationships_int_complaints_classified_issue__issue__ref_issue_taxonomy__test": {
+    "state": "success",
+    "seconds": 3.0,
+    "tries": 1
+   },
+   "dbt.fact_table_matches_staging_test": {
+    "state": "success",
+    "seconds": 3.0,
+    "tries": 1
+   },
+   "dbt.relationships_stg_fcc__complaints_state__state__ref_states__test": {
+    "state": "success",
+    "seconds": 3.1,
+    "tries": 1
+   },
+   "publish_marts": {
+    "state": "success",
+    "seconds": 0.2,
+    "tries": 1
+   }
+  }
+ }
+}

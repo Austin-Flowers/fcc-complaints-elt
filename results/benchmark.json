@@ -1,0 +1,121 @@
+{
+  "measured_at": "2026-12-24T20:47:31+00:00",
+  "machine": {
+    "threads": 24,
+    "python": "3.13.15",
+    "duckdb": "2.0.1"
+  },
+  "backfill_until": "2026-12-20T00:00:00",
+  "backfill": {
+    "extract_seconds": 924.9,
+    "load_seconds": 3.8,
+    "api_pages": 77,
+    "parquet_mb": 127.9,
+    "rows_landed": 3812545,
+    "rows_inserted": 3812545,
+    "rows_updated": 0,
+    "rows_unchanged": 0,
+    "dbt_build": {
+      "seconds": 11.6,
+      "fct_complaints_seconds": 1.91,
+      "nodes": {
+        "seed": 4,
+        "test": 40,
+        "model": 7,
+        "exposure": 1,
+        "snapshot": 1
+      },
+      "statuses": {
+        "success": 12,
+        "pass": 40,
+        "no-op": 1
+      }
+    }
+  },
+  "incremental": {
+    "extract_seconds": 14.1,
+    "load_seconds": 0.4,
+    "api_pages": 1,
+    "parquet_mb": 1.2,
+    "rows_landed": 47958,
+    "rows_inserted": 27023,
+    "rows_updated": 0,
+    "rows_unchanged": 20935,
+    "dbt_build": {
+      "seconds": 6.4,
+      "fct_complaints_seconds": 0.64,
+      "nodes": {
+        "seed": 4,
+        "test": 40,
+        "model": 7,
+        "snapshot": 1,
+        "exposure": 1
+      },
+      "statuses": {
+        "success": 12,
+        "pass": 40,
+        "no-op": 1
+      }
+    }
+  },
+  "same_window_again": {
+    "extract_seconds": 10.8,
+    "load_seconds": 0.1,
+    "api_pages": 1,
+    "parquet_mb": 0.6,
+    "rows_landed": 23763,
+    "rows_inserted": 0,
+    "rows_updated": 0,
+    "rows_unchanged": 23763
+  },
+  "dbt_full_refresh": {
+    "seconds": 7.4,
+    "fct_complaints_seconds": 1.51,
+    "nodes": {
+      "seed": 4,
+      "test": 40,
+      "model": 7,
+      "snapshot": 1,
+      "exposure": 1
+    },
+    "statuses": {
+      "success": 12,
+      "pass": 40,
+      "no-op": 1
+    }
+  },
+  "duckdb_file_mb": 760,
+  "gate": [
+    {
+      "name": "one row per ticket",
+      "passed": true,
+      "detail": "3,839,568 rows, 3,839,568 tickets"
+    },
+    {
+      "name": "row count matches the source",
+      "passed": true,
+      "detail": "3,839,568 here, 3,839,568 at the FCC, 0 missing"
+    },
+    {
+      "name": "every filing time can be read",
+      "passed": true,
+      "detail": "0 unreadable"
+    },
+    {
+      "name": "the data is recent",
+      "passed": true,
+      "detail": "newest change is 0 days old"
+    },
+    {
+      "name": "schema drift",
+      "passed": true,
+      "detail": "new columns: none"
+    }
+  ],
+  "warehouse": {
+    "complaints": 3839568,
+    "first_filed_on": "2014-10-31",
+    "last_filed_on": "2026-12-23",
+    "changed_a_day_or_more_later": 95.2
+  }
+}
