@@ -1,0 +1,19 @@
+fcc_complaints:
+  target: "{{ env_var('FCC_WAREHOUSE', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('FCC_DUCKDB_PATH', '../data/fcc.duckdb') }}"
+      schema: main
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-set') }}"
+      user: "{{ env_var('SNOWFLAKE_DBT_USER', 'FCC_DBT_SVC') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_FILE', 'not-set') }}"
+      role: FCC_TRANSFORMER
+      warehouse: FCC_TRANSFORM_WH
+      database: FCC
+      schema: MARTS
+      threads: 4
+      query_tag: fcc_elt_dbt

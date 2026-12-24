@@ -1,0 +1,42 @@
+models:
+  - name: int_complaints_classified
+    description: Complaints with their issue group and the state the caller ID's area code belongs to.
+    columns:
+      - name: complaint_id
+        data_tests: [not_null]
+      - name: issue
+        description: As published. The FCC renamed its call categories in October 2016.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('issue_taxonomy')
+                field: issue
+              config:
+                # A new category at the FCC lands in "Not stated" and should be mapped, but it is no
+                # reason to stop the run.
+                severity: warn
+
+unit_tests:
+  - name: old_and_new_names_for_unwanted_calls_form_one_group
+    model: int_complaints_classified
+    given:
+      - input: ref('stg_fcc__complaints')
+        rows:
+          - {complaint_id: 1, issue: Robocalls, caller_id_number: 512-555-0101}
+          - {complaint_id: 2, issue: Unwanted Calls, caller_id_number: 000-000-0000}
+          - {complaint_id: 3, issue: Billing, caller_id_number: null}
+          - {complaint_id: 4, issue: null, caller_id_number: null}
+      - input: ref('issue_taxonomy')
+        rows:
+          - {issue: Robocalls, issue_group: Unwanted calls}
+          - {issue: Unwanted Calls, issue_group: Unwanted calls}
+          - {issue: Billing, issue_group: Billing and charges}
+      - input: ref('area_codes')
+        rows:
+          - {area_code: 512, state: TX}
+    expect:
+      rows:
+        - {complaint_id: 1, issue_group: Unwanted calls, is_unwanted_call: true, caller_id_state: TX}
+        - {complaint_id: 2, issue_group: Unwanted calls, is_unwanted_call: true, caller_id_state: null}
+        - {complaint_id: 3, issue_group: Billing and charges, is_unwanted_call: false, caller_id_state: null}
+        - {complaint_id: 4, issue_group: Not stated, is_unwanted_call: false, caller_id_state: null}

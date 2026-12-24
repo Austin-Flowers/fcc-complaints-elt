@@ -1,0 +1,11 @@
+[sqlfluff]
+templater = dbt
+dialect = duckdb
+max_line_length = 100
+# ST06 would reorder columns by complexity instead of meaning. AM04 forbids "table.*".
+exclude_rules = structure.column_order, ambiguous.column_count
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+target = duckdb

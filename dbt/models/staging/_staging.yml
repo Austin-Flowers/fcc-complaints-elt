@@ -1,0 +1,53 @@
+models:
+  - name: stg_fcc__complaints
+    description: Typed and cleaned complaints, one row each. Bad values become NULL, no row is dropped.
+    columns:
+      - name: complaint_id
+        data_tests: [not_null]
+      - name: filed_at
+        description: When the consumer submitted the complaint, in UTC.
+        data_tests: [not_null]
+      - name: filed_on
+        description: >
+          The same moment as a US Eastern date. The source's own date_created is not used: until
+          21 September 2020 it holds UTC minus five hours, since then the UTC date.
+      - name: issue_occurred_on
+        description: The date the consumer says it happened, if that date is possible.
+      - name: state
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('states')
+                field: state
+      - name: zip
+        description: Consumer's ZIP code, always five digits or NULL.
+      - name: content_hash
+        data_tests: [not_null]
+
+unit_tests:
+  - name: staging_turns_every_spelling_of_nothing_into_null
+    model: stg_fcc__complaints
+    given:
+      - input: source('fcc', 'complaints')
+        format: sql
+        rows: |
+          select
+              1 as ticket_id, '2026-01-01T03:30:00.000Z' as ticket_created,
+              '0001-01-01T00:00:00.000' as issue_date, 'Phone' as issue_type, '' as method,
+              'Unwanted Calls' as issue, '' as type_of_call_or_messge,
+              'None' as type_of_property_goods_or_services, 'None' as caller_id_number,
+              ' Austin ' as city, 'tx' as state, '00000' as zip,
+              cast(null as varchar) as latitude, 'x' as longitude,
+              cast('2026-01-01' as timestamp) as _source_created_at,
+              cast('2026-01-01' as timestamp) as _source_updated_at,
+              cast('2026-01-01' as timestamp) as _loaded_at
+          union all
+          select
+              2, '2026-07-01T03:30:00.000Z', '2026-06-29T00:00:00.000', 'TV', 'Cable', 'Billing',
+              null, null, '202-555-0101', 'None', '', '78701', '30.1', '-97.2',
+              cast('2026-07-01' as timestamp), cast('2026-07-01' as timestamp),
+              cast('2026-07-01' as timestamp)
+    expect:
+      rows:
+        - {complaint_id: 1, filed_on: 2025-12-31, issue_occurred_on: null, service_method: null, call_type: null, call_subject: null, caller_id_number: null, city: Austin, state: TX, zip: null, zip_longitude: null}
+        - {complaint_id: 2, filed_on: 2026-06-30, issue_occurred_on: 2026-06-29, service_method: Cable, call_type: null, call_subject: null, caller_id_number: 202-555-0101, city: null, state: null, zip: "78701", zip_longitude: -97.2}

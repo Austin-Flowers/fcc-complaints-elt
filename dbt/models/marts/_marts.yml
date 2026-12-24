@@ -1,0 +1,153 @@
+models:
+  - name: fct_complaints
+    description: One row per complaint, updated in place when the FCC edits one.
+    columns:
+      - name: complaint_id
+        data_type: bigint
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - {name: filed_at, data_type: timestamp, description: Filing time in UTC.}
+      - {name: filed_on, data_type: date, description: Filing date in US Eastern time., data_tests: [not_null]}
+      - {name: issue_occurred_on, data_type: date}
+      - name: service
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Phone
+                  - Internet
+                  - TV
+                  - Radio
+                  - Emergency
+                  - Accessibility
+                  - Broadband Story
+                  - Request for Dispute Assistance
+              config:
+                severity: warn
+      - {name: service_method, data_type: varchar}
+      - {name: issue, data_type: varchar}
+      - {name: issue_group, data_type: varchar, data_tests: [not_null]}
+      - {name: is_unwanted_call, data_type: boolean, data_tests: [not_null]}
+      - {name: call_type, data_type: varchar}
+      - {name: call_subject, data_type: varchar, description: What the caller was selling.}
+      - {name: caller_id_number, data_type: varchar, description: Number shown to the consumer. Often spoofed.}
+      - {name: caller_id_state, data_type: varchar, description: State of that number's area code.}
+      - {name: city, data_type: varchar}
+      - {name: state, data_type: varchar}
+      - {name: zip, data_type: varchar, description: Masked to three digits for analysts on Snowflake.}
+      - {name: source_updated_at, data_type: timestamp}
+      - {name: loaded_at, data_type: timestamp}
+
+  - name: agg_state_month
+    description: Complaints per 100,000 residents by state and month.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [state, filed_month]
+    columns:
+      - {name: state, data_type: varchar, data_tests: [not_null]}
+      - {name: state_name, data_type: varchar}
+      - {name: census_region, data_type: varchar}
+      - {name: filed_month, data_type: date, data_tests: [not_null]}
+      - {name: complaints, data_type: bigint}
+      - {name: unwanted_call_complaints, data_type: bigint}
+      - {name: population, data_type: integer}
+      - {name: population_year, data_type: integer, description: Year of the estimate used. 2026 uses 2025.}
+      - name: complaints_per_100k
+        data_type: decimal(12, 2)
+        data_tests:
+          - in_range:
+              arguments: {min_value: 0, max_value: 1000}
+      - {name: unwanted_calls_per_100k, data_type: "decimal(12, 2)"}
+      - {name: is_complete_month, data_type: boolean}
+
+  - name: agg_issue_mix_year
+    description: Share of each issue group per year and its change in percentage points.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [filed_year, issue_group]
+    columns:
+      - {name: filed_year, data_type: integer, data_tests: [not_null]}
+      - {name: issue_group, data_type: varchar, data_tests: [not_null]}
+      - {name: complaints, data_type: bigint}
+      - name: share_pct
+        data_type: decimal(5, 2)
+        data_tests:
+          - in_range:
+              arguments: {min_value: 0, max_value: 100}
+      - {name: change_in_points, data_type: "decimal(5, 2)"}
+
+  - name: agg_unwanted_calls_month
+    description: Unwanted calls by month and kind, with the share showing an in-state caller ID.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [filed_month, call_type]
+    columns:
+      - {name: filed_month, data_type: date, data_tests: [not_null]}
+      - {name: call_type, data_type: varchar, data_tests: [not_null]}
+      - {name: complaints, data_type: bigint}
+      - {name: with_both_states, data_type: bigint, description: Complaints where the consumer's state and the caller ID's state are known.}
+      - {name: from_own_state, data_type: bigint}
+      - name: from_own_state_pct
+        data_type: decimal(5, 2)
+        data_tests:
+          - in_range:
+              arguments: {min_value: 0, max_value: 100}
+
+  - name: agg_state_week_anomalies
+    description: Every state and week with its expected count, and a flag on unusual weeks.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [state, week_start]
+    columns:
+      - {name: state, data_type: varchar, data_tests: [not_null]}
+      - {name: week_start, data_type: date, description: Monday of the week., data_tests: [not_null]}
+      - {name: complaints, data_type: bigint}
+      - {name: expected_complaints, data_type: "decimal(12, 1)"}
+      - {name: spread, data_type: "decimal(12, 2)"}
+      - {name: score, data_type: "decimal(12, 2)"}
+      - {name: is_anomaly, data_type: boolean, data_tests: [not_null]}
+
+unit_tests:
+  - name: issue_mix_compares_with_the_year_before_only
+    model: agg_issue_mix_year
+    given:
+      - input: ref('fct_complaints')
+        rows:
+          - {complaint_id: 1, filed_on: 2020-05-01, issue_group: Billing}
+          - {complaint_id: 2, filed_on: 2020-05-01, issue_group: Privacy}
+          - {complaint_id: 3, filed_on: 2021-05-01, issue_group: Billing}
+          - {complaint_id: 4, filed_on: 2022-05-01, issue_group: Privacy}
+    expect:
+      rows:
+        - {filed_year: 2020, issue_group: Billing, complaints: 1, share_pct: 50, change_in_points: null}
+        - {filed_year: 2020, issue_group: Privacy, complaints: 1, share_pct: 50, change_in_points: null}
+        - {filed_year: 2021, issue_group: Billing, complaints: 1, share_pct: 100, change_in_points: 50}
+        - {filed_year: 2022, issue_group: Privacy, complaints: 1, share_pct: 100, change_in_points: null}
+
+  - name: incremental_run_takes_late_rows_and_skips_old_ones
+    model: fct_complaints
+    overrides:
+      macros:
+        is_incremental: true
+      vars:
+        late_arriving_days: 3
+    given:
+      - input: this
+        rows:
+          - {complaint_id: 1, source_updated_at: 2026-01-10 00:00:00}
+      - input: ref('int_complaints_classified')
+        rows:
+          - {complaint_id: 1, source_updated_at: 2026-01-10 00:00:00}
+          - {complaint_id: 2, source_updated_at: 2026-01-08 00:00:00}
+          - {complaint_id: 3, source_updated_at: 2026-01-05 00:00:00}
+          - {complaint_id: 4, source_updated_at: 2026-01-11 00:00:00}
+    expect:
+      rows:
+        - {complaint_id: 1}
+        - {complaint_id: 2}
+        - {complaint_id: 4}

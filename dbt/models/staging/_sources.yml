@@ -1,0 +1,27 @@
+sources:
+  - name: fcc
+    description: >
+      FCC Consumer Complaints, dataset 3xyp-aqkj on opendata.fcc.gov (public domain). Consumers
+      choose the categories themselves and the FCC does not verify what they allege.
+    database: "{{ 'FCC' if target.type == 'snowflake' else target.database }}"
+    schema: raw
+    tables:
+      - name: complaints
+        description: Current version of every complaint, merged on ticket_id by the loader.
+        config:
+          loaded_at_field: _source_updated_at
+          freshness:
+            # The FCC publishes every night. Two missed nights are worth a look, five are a problem.
+            warn_after: {count: 48, period: hour}
+            error_after: {count: 120, period: hour}
+        columns:
+          - name: ticket_id
+            data_tests: [not_null, unique]
+      - name: load_audit
+        description: One row per load attempt. The newest successful window_to is the watermark.
+        columns:
+          - name: status
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [success, failed]

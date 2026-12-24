@@ -1,0 +1,12 @@
+snapshots:
+  - name: complaint_history
+    relation: ref('stg_fcc__complaints')
+    description: >
+      Every version of a complaint the pipeline has seen (slowly changing dimension, type 2).
+      Compares one hash instead of eleven columns, and dates a version by the FCC's change time, not
+      by the time of the dbt run. Two edits between two runs are seen as one.
+    config:
+      unique_key: complaint_id
+      strategy: check
+      check_cols: [content_hash]
+      updated_at: source_updated_at

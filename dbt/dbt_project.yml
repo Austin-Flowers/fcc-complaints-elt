@@ -1,0 +1,37 @@
+name: fcc_complaints
+version: "1.0.0"
+config-version: 2
+profile: fcc_complaints
+require-dbt-version: ">=1.12.0"
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # How far behind the newest known change an incremental run looks again. Must be at least the
+  # extractor's overlap (FCC_OVERLAP_DAYS), because the merge can bring in rows that far back.
+  late_arriving_days: 3
+  # Attach masking and row access policies on Snowflake. Off for the emulator, which has none.
+  apply_governance: true
+
+models:
+  fcc_complaints:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      +contract:
+        enforced: true
+
+seeds:
+  fcc_complaints:
+    +schema: reference
+
+snapshots:
+  fcc_complaints:
+    +schema: snapshots
