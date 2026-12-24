@@ -1,0 +1,6 @@
+[sqlfluff]
+templater = raw
+dialect = snowflake
+max_line_length = 100
+# RF03 wants a prefix on policy arguments, which cannot have one. RF04 dislikes a column named error.
+exclude_rules = references.consistent, references.keywords
