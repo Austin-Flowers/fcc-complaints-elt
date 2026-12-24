@@ -1,0 +1,15 @@
+# dbt-snowflake pointed at a local fakesnow server instead of an account.
+fcc_complaints:
+  target: snowflake
+  outputs:
+    snowflake:
+      type: snowflake
+      account: fakesnow
+      user: fake
+      password: snow
+      host: "{{ env_var('FAKESNOW_HOST') }}"
+      port: "{{ env_var('FAKESNOW_PORT') | as_number }}"
+      protocol: http
+      database: FCC
+      schema: MARTS
+      threads: 1
