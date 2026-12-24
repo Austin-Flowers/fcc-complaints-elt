@@ -13,7 +13,7 @@ with expected as (
 actual as (
 
     select
-        (select sum(complaints) from {{ ref('agg_issue_mix_year') }}) as all_complaints,
+        (select sum(complaints) from {{ ref('agg_issue_mix_month') }}) as all_complaints,
         (select sum(complaints) from {{ ref('agg_state_month') }}) as with_state,
         (select sum(complaints) from {{ ref('agg_unwanted_calls_month') }}) as unwanted
 

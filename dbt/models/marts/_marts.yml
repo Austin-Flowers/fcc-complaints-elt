@@ -62,14 +62,16 @@ models:
       - {name: unwanted_calls_per_100k, data_type: "decimal(12, 2)"}
       - {name: is_complete_month, data_type: boolean}
 
-  - name: agg_issue_mix_year
-    description: Share of each issue group per year and its change in percentage points.
+  - name: agg_issue_mix_month
+    description: >
+      Share of each issue group per month and its change in percentage points on the same month a
+      year earlier.
     data_tests:
       - unique_combination:
           arguments:
-            columns: [filed_year, issue_group]
+            columns: [filed_month, issue_group]
     columns:
-      - {name: filed_year, data_type: integer, data_tests: [not_null]}
+      - {name: filed_month, data_type: date, data_tests: [not_null]}
       - {name: issue_group, data_type: varchar, data_tests: [not_null]}
       - {name: complaints, data_type: bigint}
       - name: share_pct
@@ -113,21 +115,21 @@ models:
       - {name: is_anomaly, data_type: boolean, data_tests: [not_null]}
 
 unit_tests:
-  - name: issue_mix_compares_with_the_year_before_only
-    model: agg_issue_mix_year
+  - name: issue_mix_compares_with_the_same_month_a_year_earlier
+    model: agg_issue_mix_month
     given:
       - input: ref('fct_complaints')
         rows:
           - {complaint_id: 1, filed_on: 2020-05-01, issue_group: Billing}
-          - {complaint_id: 2, filed_on: 2020-05-01, issue_group: Privacy}
-          - {complaint_id: 3, filed_on: 2021-05-01, issue_group: Billing}
-          - {complaint_id: 4, filed_on: 2022-05-01, issue_group: Privacy}
+          - {complaint_id: 2, filed_on: 2020-05-31, issue_group: Privacy}
+          - {complaint_id: 3, filed_on: 2021-04-30, issue_group: Privacy}
+          - {complaint_id: 4, filed_on: 2021-05-01, issue_group: Billing}
     expect:
       rows:
-        - {filed_year: 2020, issue_group: Billing, complaints: 1, share_pct: 50, change_in_points: null}
-        - {filed_year: 2020, issue_group: Privacy, complaints: 1, share_pct: 50, change_in_points: null}
-        - {filed_year: 2021, issue_group: Billing, complaints: 1, share_pct: 100, change_in_points: 50}
-        - {filed_year: 2022, issue_group: Privacy, complaints: 1, share_pct: 100, change_in_points: null}
+        - {filed_month: 2020-05-01, issue_group: Billing, complaints: 1, share_pct: 50, change_in_points: null}
+        - {filed_month: 2020-05-01, issue_group: Privacy, complaints: 1, share_pct: 50, change_in_points: null}
+        - {filed_month: 2021-04-01, issue_group: Privacy, complaints: 1, share_pct: 100, change_in_points: null}
+        - {filed_month: 2021-05-01, issue_group: Billing, complaints: 1, share_pct: 100, change_in_points: 50}
 
   - name: incremental_run_takes_late_rows_and_skips_old_ones
     model: fct_complaints

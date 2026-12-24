@@ -34,7 +34,7 @@ from {{ ref('int_complaints_classified') }}
     -- to two months after filing. The extra days pick up rows that a load brought in behind the
     -- newest change.
     where source_updated_at > (
-        select max(existing.source_updated_at) - interval '{{ var("late_arriving_days") }} days'
-        from {{ this }} as existing
+        select max(built.source_updated_at) - interval '{{ var("late_arriving_days") }} days'
+        from {{ this }} as built
     )
 {% endif %}

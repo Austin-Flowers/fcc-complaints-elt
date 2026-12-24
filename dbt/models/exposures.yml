@@ -8,6 +8,6 @@ exposures:
       name: Austin Flowers
     depends_on:
       - ref('agg_state_month')
-      - ref('agg_issue_mix_year')
+      - ref('agg_issue_mix_month')
       - ref('agg_unwanted_calls_month')
       - ref('agg_state_week_anomalies')
