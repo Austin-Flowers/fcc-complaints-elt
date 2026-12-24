@@ -60,6 +60,9 @@ models:
           - in_range:
               arguments: {min_value: 0, max_value: 1000}
       - {name: unwanted_calls_per_100k, data_type: "decimal(12, 2)"}
+      - name: busiest_zip_pct
+        data_type: decimal(5, 2)
+        description: Share of the state's complaints that came from its busiest ZIP code.
       - {name: is_complete_month, data_type: boolean}
 
   - name: agg_issue_mix_month

@@ -13,6 +13,32 @@ with monthly as (
 
 ),
 
+-- Some people file hundreds of complaints. A high share here warns that a state's rate says more
+-- about a few of them than about the state.
+by_zip as (
+
+    select
+        state,
+        cast(date_trunc('month', filed_on) as date) as filed_month,
+        zip,
+        count(*) as complaints
+    from {{ ref('fct_complaints') }}
+    where state is not null and zip is not null
+    group by 1, 2, 3
+
+),
+
+busiest_zip as (
+
+    select
+        state,
+        filed_month,
+        max(complaints) as complaints
+    from by_zip
+    group by 1, 2
+
+),
+
 latest_population as (
 
     select max(year) as newest_year from {{ ref('state_population') }}
@@ -34,6 +60,7 @@ select
     cast(
         100000.0 * monthly.unwanted_call_complaints / state_population.population as decimal(12, 2)
     ) as unwanted_calls_per_100k,
+    cast(100.0 * busiest_zip.complaints / monthly.complaints as decimal(5, 2)) as busiest_zip_pct,
     -- The first month starts on 31 October 2014 and the last one is still running.
     monthly.filed_month > date '2014-10-01'
     and monthly.filed_month < (select max(newest.filed_month) from monthly as newest)
@@ -41,6 +68,10 @@ select
 from monthly
 inner join {{ ref('states') }} as states
     on monthly.state = states.state
+left join busiest_zip
+    on
+        monthly.state = busiest_zip.state
+        and monthly.filed_month = busiest_zip.filed_month
 cross join latest_population
 -- Left join: Guam, the Virgin Islands, American Samoa and the Northern Marianas have no estimate in
 -- the Census file, so they keep their counts and get no rate. Years after the newest estimate use
