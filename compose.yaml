@@ -1,0 +1,74 @@
+# Airflow 3 with a Postgres metadata database. Works with docker compose and with podman-compose.
+#   docker compose up --build     then open http://localhost:8097 (no login, this machine only)
+
+x-airflow: &airflow
+  image: fcc-elt-airflow
+  build: .
+  environment: &environment
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/fcc/dags
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://api-server:8097/execution/
+    AIRFLOW__API__PORT: "8097"
+    AIRFLOW__API__BASE_URL: http://localhost:8097
+    # Demo secrets for a server that only this machine can reach. Set your own for anything else.
+    AIRFLOW__API__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-local-demo-only}
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:-local-demo-only-and-long-enough-for-the-hs512-signature-it-is-used-with}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    FCC_PROJECT_DIR: /opt/fcc
+    FCC_DATA_DIR: /data
+    FCC_DUCKDB_PATH: /data/fcc.duckdb
+    FCC_WAREHOUSE: duckdb
+  volumes:
+    # A volume and not a host folder: rootless podman and docker disagree on who owns the latter.
+    - data:/data
+    - logs:/opt/airflow/logs
+  depends_on:
+    init:
+      condition: service_completed_successfully
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 10
+
+  init:
+    <<: *airflow
+    # DuckDB takes one writer at a time, so the pool has one slot. Snowflake could use eight.
+    command: >
+      bash -c "airflow db migrate
+      && airflow pools set warehouse 1 'Tasks that open the warehouse'"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api-server:
+    <<: *airflow
+    command: airflow api-server
+    ports:
+      - "127.0.0.1:8097:8097"
+
+  scheduler:
+    <<: *airflow
+    command: airflow scheduler
+
+  dag-processor:
+    <<: *airflow
+    command: airflow dag-processor
+
+volumes:
+  postgres:
+  logs:
+  data:

@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!dbt
+!dags
+dbt/target
+dbt/logs
+**/__pycache__
