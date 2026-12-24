@@ -1,0 +1,24 @@
+seeds:
+  - name: states
+    description: States and territories with their Census region.
+    columns:
+      - {name: state, data_tests: [not_null, unique]}
+  - name: state_population
+    description: >
+      Mid-year resident population. US Census Bureau, Population Estimates Program: 2014-2019 from
+      vintage 2020 (nst-est2020-alldata.csv), 2020-2025 from vintage 2025 (NST-EST2025-ALLDATA.csv).
+      The two vintages rest on different censuses, so 2019 to 2020 has a small seam.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [state, year]
+  - name: area_codes
+    description: US area codes in service. North American Numbering Plan Administrator, NPA report.
+    columns:
+      - {name: area_code, data_tests: [not_null, unique]}
+  - name: issue_taxonomy
+    description: >
+      Maps the FCC's issue names to groups that stay comparable over time. Made by hand: which group
+      an issue belongs to is a judgement.
+    columns:
+      - {name: issue, data_tests: [not_null, unique]}
