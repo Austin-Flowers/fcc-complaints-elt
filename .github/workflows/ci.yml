@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: make setup
+      - run: make lint
+      # Unit tests, the DAGs in a real Airflow, and the sample end to end on DuckDB and fakesnow
+      - run: make test
+      - run: make demo
+
+  airflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach
+      - name: Wait until both DAGs are parsed without import errors
+        run: |
+          api=http://localhost:8097/api/v2
+          for _ in $(seq 60); do
+            [ "$(curl -s $api/dags | jq .total_entries)" = 2 ] && break
+            sleep 3
+          done
+          curl -s $api/dags | jq -e '.total_entries == 2'
+          curl -s $api/importErrors | jq -e '.total_entries == 0'
+      - if: failure()
+        run: docker compose logs
