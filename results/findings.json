@@ -1,0 +1,358 @@
+{
+  "How many complaints did the FCC change a day or more after publishing them?": [
+    {
+      "complaints": 1678655,
+      "changed_later": 1597602,
+      "pct": 95.2
+    }
+  ],
+  "How long after publishing do changes come?": [
+    {
+      "quartiles_and_p95": [
+        "4.0",
+        "28.0",
+        "51.0",
+        "72.1"
+      ]
+    }
+  ],
+  "Phone billing complaints, third quarter": [
+    {
+      "year": 2015,
+      "complaints": 5559
+    },
+    {
+      "year": 2016,
+      "complaints": 8267
+    },
+    {
+      "year": 2017,
+      "complaints": 5681
+    },
+    {
+      "year": 2018,
+      "complaints": 4620
+    },
+    {
+      "year": 2019,
+      "complaints": 4458
+    },
+    {
+      "year": 2020,
+      "complaints": 3714
+    },
+    {
+      "year": 2021,
+      "complaints": 3916
+    },
+    {
+      "year": 2022,
+      "complaints": 5501
+    },
+    {
+      "year": 2023,
+      "complaints": 5690
+    },
+    {
+      "year": 2024,
+      "complaints": 7732
+    },
+    {
+      "year": 2025,
+      "complaints": 9882
+    },
+    {
+      "year": 2026,
+      "complaints": 31253
+    }
+  ],
+  "Unwanted calls that show the consumer's own state, by year": [
+    {
+      "year": 2014,
+      "complaints": 12128,
+      "pct_known": 54.7,
+      "pct_own_state": 34.3
+    },
+    {
+      "year": 2015,
+      "complaints": 171572,
+      "pct_known": 66.2,
+      "pct_own_state": 35.1
+    },
+    {
+      "year": 2016,
+      "complaints": 149944,
+      "pct_known": 68.8,
+      "pct_own_state": 37.8
+    },
+    {
+      "year": 2017,
+      "complaints": 185329,
+      "pct_known": 64.4,
+      "pct_own_state": 49.5
+    },
+    {
+      "year": 2018,
+      "complaints": 231513,
+      "pct_known": 52.9,
+      "pct_own_state": 54.1
+    },
+    {
+      "year": 2019,
+      "complaints": 193174,
+      "pct_known": 38.9,
+      "pct_own_state": 52.8
+    },
+    {
+      "year": 2020,
+      "complaints": 156474,
+      "pct_known": 42.7,
+      "pct_own_state": 57.2
+    },
+    {
+      "year": 2021,
+      "complaints": 163278,
+      "pct_known": 43.4,
+      "pct_own_state": 59.5
+    },
+    {
+      "year": 2022,
+      "complaints": 118512,
+      "pct_known": 41.0,
+      "pct_own_state": 58.4
+    },
+    {
+      "year": 2023,
+      "complaints": 96465,
+      "pct_known": 42.9,
+      "pct_own_state": 60.2
+    },
+    {
+      "year": 2024,
+      "complaints": 120236,
+      "pct_known": 38.6,
+      "pct_own_state": 51.9
+    },
+    {
+      "year": 2025,
+      "complaints": 125199,
+      "pct_known": 34.5,
+      "pct_own_state": 50.0
+    },
+    {
+      "year": 2026,
+      "complaints": 166379,
+      "pct_known": 38.1,
+      "pct_own_state": 46.6
+    }
+  ],
+  "Complaints filed in the months of the 2025 shutdown": [
+    {
+      "month": "2025-08-01",
+      "complaints": 28263
+    },
+    {
+      "month": "2025-09-01",
+      "complaints": 29932
+    },
+    {
+      "month": "2025-10-01",
+      "complaints": 323
+    },
+    {
+      "month": "2025-11-01",
+      "complaints": 16267
+    },
+    {
+      "month": "2025-12-01",
+      "complaints": 27193
+    }
+  ],
+  "Highest rates of the last 12 complete months, and the busiest ZIP's share": [
+    {
+      "state": "DC",
+      "per_100k_and_month": 31.1,
+      "complaints": 2590,
+      "busiest_zip_pct": 49.6,
+      "median_state": 9.9
+    },
+    {
+      "state": "CO",
+      "per_100k_and_month": 20.0,
+      "complaints": 14401,
+      "busiest_zip_pct": 19.0,
+      "median_state": 9.9
+    },
+    {
+      "state": "FL",
+      "per_100k_and_month": 14.1,
+      "complaints": 39821,
+      "busiest_zip_pct": 1.2,
+      "median_state": 9.9
+    },
+    {
+      "state": "AZ",
+      "per_100k_and_month": 13.1,
+      "complaints": 11987,
+      "busiest_zip_pct": 2.1,
+      "median_state": 9.9
+    },
+    {
+      "state": "NV",
+      "per_100k_and_month": 12.9,
+      "complaints": 5088,
+      "busiest_zip_pct": 2.8,
+      "median_state": 9.9
+    }
+  ],
+  "Most unusual state weeks": [
+    {
+      "state": "PR",
+      "week_start": "2020-10-05",
+      "complaints": 2035,
+      "expected": 14.0,
+      "score": 340.79
+    },
+    {
+      "state": "PR",
+      "week_start": "2020-10-12",
+      "complaints": 738,
+      "expected": 14.5,
+      "score": 108.44
+    },
+    {
+      "state": "WV",
+      "week_start": "2021-07-26",
+      "complaints": 1074,
+      "expected": 39.0,
+      "score": 107.4
+    },
+    {
+      "state": "TX",
+      "week_start": "2024-09-30",
+      "complaints": 5147,
+      "expected": 477.5,
+      "score": 83.99
+    },
+    {
+      "state": "WV",
+      "week_start": "2022-08-22",
+      "complaints": 436,
+      "expected": 36.0,
+      "score": 66.67
+    }
+  ],
+  "What the most unusual weeks were about": [
+    {
+      "state": "PR",
+      "week_start": "2020-10-05",
+      "service": "TV",
+      "issue": "Indecency",
+      "complaints": 1915
+    },
+    {
+      "state": "PR",
+      "week_start": "2020-10-05",
+      "service": "TV",
+      "issue": "Availability",
+      "complaints": 91
+    },
+    {
+      "state": "PR",
+      "week_start": "2020-10-05",
+      "service": "TV",
+      "issue": "Privacy",
+      "complaints": 9
+    },
+    {
+      "state": "PR",
+      "week_start": "2020-10-12",
+      "service": "TV",
+      "issue": "Indecency",
+      "complaints": 677
+    },
+    {
+      "state": "PR",
+      "week_start": "2020-10-12",
+      "service": "TV",
+      "issue": "Availability",
+      "complaints": 34
+    },
+    {
+      "state": "PR",
+      "week_start": "2020-10-12",
+      "service": "Phone",
+      "issue": "Unwanted Calls",
+      "complaints": 4
+    },
+    {
+      "state": "TX",
+      "week_start": "2024-09-30",
+      "service": "Phone",
+      "issue": null,
+      "complaints": 1926
+    },
+    {
+      "state": "TX",
+      "week_start": "2024-09-30",
+      "service": "Emergency",
+      "issue": "Other",
+      "complaints": 1206
+    },
+    {
+      "state": "TX",
+      "week_start": "2024-09-30",
+      "service": "Emergency",
+      "issue": "Interference",
+      "complaints": 721
+    },
+    {
+      "state": "WV",
+      "week_start": "2021-07-26",
+      "service": "Broadband Story",
+      "issue": null,
+      "complaints": 1036
+    },
+    {
+      "state": "WV",
+      "week_start": "2021-07-26",
+      "service": "Phone",
+      "issue": "Unwanted Calls",
+      "complaints": 16
+    },
+    {
+      "state": "WV",
+      "week_start": "2021-07-26",
+      "service": "Internet",
+      "issue": "Availability",
+      "complaints": 7
+    },
+    {
+      "state": "WV",
+      "week_start": "2022-08-22",
+      "service": "Phone",
+      "issue": "Availability (including rural call completion)",
+      "complaints": 346
+    },
+    {
+      "state": "WV",
+      "week_start": "2022-08-22",
+      "service": "Internet",
+      "issue": "Availability",
+      "complaints": 23
+    },
+    {
+      "state": "WV",
+      "week_start": "2022-08-22",
+      "service": "Phone",
+      "issue": "Billing",
+      "complaints": 16
+    }
+  ],
+  "How many state weeks are flagged?": [
+    {
+      "state_weeks": 33992,
+      "flagged": 342
+    }
+  ]
+}
