@@ -3,8 +3,8 @@
 
 use role accountadmin;
 
--- Stops the warehouses before a mistake empties the trial. 20 credits a month is far more than the
--- daily run needs (see docs/snowflake-notes.md) and 5 % of a trial's 400 credits.
+-- Stops the warehouses before a mistake empties a trial. The quota is generous for a daily run, see
+-- docs/snowflake-notes.md for the arithmetic.
 create resource monitor if not exists fcc_monthly with
 credit_quota = 20
 frequency = monthly
